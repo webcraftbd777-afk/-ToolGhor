@@ -1,0 +1,11 @@
+{
+  "cleanUrls": false,
+  "headers": [
+    { "source": "/login.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/register.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/forgot-password.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/reset-password.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/dashboard.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/admin.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
+}

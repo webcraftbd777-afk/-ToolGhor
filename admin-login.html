@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin sign in – ToolGhor</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header><div class="hd w"><a class="logo" href="index.html">Tool<b>Ghor</b></a></div></header>
+  <main id="main" class="w">
+    <div class="auth">
+      <section class="acard" aria-labelledby="admin-title">
+        <h1 id="admin-title">Admin sign in</h1>
+        <p class="sub">Restricted to authorized administrators.</p>
+        <p id="admin-login-status" class="msg" role="status" aria-live="polite"></p>
+        <form id="admin-login-form" novalidate>
+          <div class="fg"><label for="admin-email">Email address</label><input id="admin-email" type="email" required autocomplete="username"></div>
+          <div class="fg"><label for="admin-password">Password</label><input id="admin-password" type="password" required autocomplete="current-password"></div>
+          <button id="admin-login-submit" class="btn full" type="submit">Sign in</button>
+        </form>
+        <p><a href="index.html">Back to the public website</a></p>
+      </section>
+    </div>
+  </main>
+  <script defer src="assets/js/vendor/supabase.js"></script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/admin-login.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Admin Dashboard – ToolGhor</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('t');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .admin-shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+    .admin-side{padding:22px 16px;background:var(--lb);border-right:1px solid var(--bd)}
+    .admin-brand{display:block;margin:0 8px 20px;color:var(--navy);font-size:1.35rem;font-weight:800;text-decoration:none}
+    .admin-tabs{display:grid;gap:6px}.admin-tabs button{min-height:44px;padding:9px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+    .admin-tabs button[aria-selected=true]{background:var(--card);border-color:var(--bd);color:var(--navy);font-weight:700}
+    .admin-main{min-width:0;padding:24px clamp(16px,3vw,40px)}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .admin-head h1{margin:0}.admin-content{max-width:1250px;margin:auto}.admin-state{padding:12px 14px;border-radius:9px;background:var(--lb);margin:16px 0}.admin-state.error{background:#fde8e8;color:#9b1c1c}.admin-state:empty{display:none}
+    .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:18px 0}.stat-card,.admin-card{padding:18px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}.stat-card span{display:block;color:var(--mut)}.stat-card strong{font-size:1.65rem;color:var(--navy)}
+    .admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}.admin-card h2{margin-top:0}.chart-wrap{height:230px}.chart-wrap canvas{width:100%;height:100%}
+    .table-wrap{overflow:auto;border:1px solid var(--bd);border-radius:10px;margin:12px 0}table.admin-table{width:100%;min-width:680px;border:0;background:var(--card)}.admin-table th{color:var(--navy);background:var(--lb);text-align:left}.admin-table td,.admin-table th{padding:10px;border-color:var(--bd);vertical-align:top}
+    .admin-table td .btn,.admin-table td .ic{margin:2px 5px 2px 0}.admin-actions{display:flex;gap:6px;flex-wrap:wrap}.muted{color:var(--mut)}.pager{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+    .settings-row,.seo-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--bd)}.settings-row label,.seo-row label{margin:0}.settings-row input[type=checkbox],.seo-row input[type=checkbox]{width:22px;height:22px}
+    .message-body{white-space:pre-wrap;overflow-wrap:anywhere;max-width:440px}.status-pill{display:inline-block;padding:2px 9px;background:var(--lb);border-radius:99px;color:var(--navy)}
+    @media(max-width:760px){.admin-shell{grid-template-columns:1fr;align-content:start}.admin-side{position:sticky;top:0;z-index:5;padding:8px 12px;border-right:0;border-bottom:1px solid var(--bd)}.admin-brand{margin:0 0 6px}.admin-tabs{display:flex;overflow-x:auto;gap:5px}.admin-tabs button{flex:0 0 auto;text-align:center}.admin-main{padding:20px 14px}}
+    @media(prefers-reduced-motion:reduce){.admin-shell *{scroll-behavior:auto}}
+  </style>
+</head>
+<body data-page="admin">
+  <a class="skip" href="#admin-main">Skip to dashboard</a>
+  <div id="admin-state" class="admin-state" role="status" aria-live="polite">Checking administrator access…</div>
+  <div id="admin-app" class="admin-shell" hidden>
+    <aside class="admin-side" aria-label="Admin navigation">
+      <a class="admin-brand" href="index.html">Tool<b>Ghor</b> Admin</a>
+      <nav class="admin-tabs" role="tablist" aria-label="Dashboard sections" aria-orientation="vertical">
+        <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">Overview</button>
+        <button type="button" role="tab" id="tab-users" aria-controls="panel-users" aria-selected="false" data-tab="users" tabindex="-1">Users</button>
+        <button type="button" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false" data-tab="tools" tabindex="-1">Tools analytics</button>
+        <button type="button" role="tab" id="tab-messages" aria-controls="panel-messages" aria-selected="false" data-tab="messages" tabindex="-1">Messages</button>
+        <button type="button" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" data-tab="settings" tabindex="-1">Site settings</button>
+        <button type="button" role="tab" id="tab-seo" aria-controls="panel-seo" aria-selected="false" data-tab="seo" tabindex="-1">SEO checklist</button>
+      </nav>
+    </aside>
+    <main id="admin-main" class="admin-main">
+      <div class="admin-content">
+        <div class="admin-head"><h1 id="section-title">Overview</h1><button type="button" id="sign-out" class="ic">Sign out</button></div>
+        <p id="admin-feedback" class="admin-state" role="status" aria-live="polite"></p>
+        <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+          <div class="stat-grid">
+            <article class="stat-card"><span>Total users</span><strong id="total-users">—</strong></article>
+            <article class="stat-card"><span>Signups today</span><strong id="signups-today">—</strong></article>
+            <article class="stat-card"><span>Signups, last 7 days</span><strong id="signups-week">—</strong></article>
+            <article class="stat-card"><span>Total tool uses</span><strong id="total-uses">—</strong></article>
+          </div>
+          <div class="admin-grid">
+            <article class="admin-card"><h2>Tool uses · last 30 days</h2><div class="chart-wrap"><canvas id="usage-chart" role="img" aria-label="Daily tool uses for the last 30 days"></canvas></div><p id="chart-summary" class="muted"></p></article>
+            <article class="admin-card"><h2>Top 5 tools</h2><div id="top-tools" class="muted">Loading…</div></article>
+          </div>
+        </section>
+        <section id="panel-users" role="tabpanel" aria-labelledby="tab-users" hidden>
+          <h2>Users</h2><label for="user-search">Search by name or email</label><input id="user-search" type="search" autocomplete="off" placeholder="Type a name or email"><div id="users-list" aria-live="polite">Loading users…</div>
+          <div class="pager"><button type="button" class="ic" id="users-prev">Previous</button><span id="users-page" aria-live="polite"></span><button type="button" class="ic" id="users-next">Next</button></div>
+        </section>
+        <section id="panel-tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+          <div class="admin-head"><h2>Tools analytics</h2><label for="tools-range">Date range <select id="tools-range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></label></div>
+          <div id="tools-list" aria-live="polite">Loading analytics…</div>
+        </section>
+        <section id="panel-messages" role="tabpanel" aria-labelledby="tab-messages" hidden>
+          <h2>Contact messages</h2><div id="messages-list" aria-live="polite">Loading messages…</div>
+          <div class="pager"><button type="button" class="ic" id="messages-prev">Previous</button><span id="messages-page" aria-live="polite"></span><button type="button" class="ic" id="messages-next">Next</button></div>
+        </section>
+        <section id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+          <h2>Site settings</h2>
+          <form id="settings-form">
+            <div class="settings-row"><label for="maintenance">Maintenance mode</label><input id="maintenance" type="checkbox"></div>
+            <label for="announcement">Announcement banner text</label><textarea id="announcement" rows="3" maxlength="500" placeholder="Leave empty to hide the banner"></textarea>
+            <h3>Tools enabled</h3><div id="tool-toggles"></div><p><button class="btn" type="submit">Save settings</button></p>
+          </form>
+        </section>
+        <section id="panel-seo" role="tabpanel" aria-labelledby="tab-seo" hidden>
+          <h2>SEO checklist</h2><p class="muted">Title and description lengths are read from each static page. The content flag is stored in this browser for manual review.</p>
+          <div id="seo-list" aria-live="polite">Loading page metadata…</div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/vendor/supabase.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</body>
+</html>

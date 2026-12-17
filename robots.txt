@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /forgot-password.html
+Disallow: /reset-password.html
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /404.html
+Sitemap: https://toolghor.com/sitemap.xml

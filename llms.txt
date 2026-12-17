@@ -1,0 +1,68 @@
+# ToolGhor
+> Free, browser-based tools for images, PDFs, calculations, text, and everyday tasks. Files and tool inputs are processed locally in your browser.
+
+## Image tools
+- [Image Tools](https://toolghor.com/image-tools.html): Browse ToolGhor’s image utilities.
+- [Image Compressor](https://toolghor.com/image-compressor.html): Compress one or more images to JPG with a quality control or optional target size in KB.
+- [Image Resizer](https://toolghor.com/image-resizer.html): Resize images to pixel dimensions while allowing the aspect ratio to be preserved.
+- [JPG to PNG](https://toolghor.com/jpg-to-png.html): Convert JPG images to PNG format.
+- [PNG to JPG](https://toolghor.com/png-to-jpg.html): Convert PNG images to JPG; transparent areas are filled with white.
+- [Image Cropper](https://toolghor.com/image-cropper.html): Crop images using pixel coordinates and dimensions.
+- [Image Converter](https://toolghor.com/image-converter.html): Convert images between PNG, JPG, and WebP formats.
+- [Passport Photo Maker](https://toolghor.com/passport-photo-maker.html): Crop an image to preset passport and ID photo dimensions with a white background.
+- [Image to Base64](https://toolghor.com/image-to-base64.html): Turn an image into a Base64 data URI that can be copied.
+- [Bulk Image Compressor](https://toolghor.com/bulk-image-compressor.html): Select multiple images and compress them in one run, then review the outputs.
+
+## PDF tools
+- [PDF Tools](https://toolghor.com/pdf-tools.html): Browse ToolGhor’s PDF utilities.
+- [PDF to JPG](https://toolghor.com/pdf-to-jpg.html): Render PDF pages as JPG images.
+- [JPG to PDF](https://toolghor.com/jpg-to-pdf.html): Combine selected images into a PDF, one image per page in selection order.
+- [Merge PDF](https://toolghor.com/merge-pdf.html): Join multiple PDF files into one document.
+- [Split PDF](https://toolghor.com/split-pdf.html): Extract selected PDF pages or ranges into a new file.
+- [PDF Compressor](https://toolghor.com/pdf-compressor.html): Reduce PDF size by rendering pages as images; the resulting text is no longer selectable.
+- [PDF Page Counter](https://toolghor.com/pdf-page-counter.html): Count pages in one or more PDF files.
+
+## Calculators
+- [Calculator Tools](https://toolghor.com/calculator-tools.html): Browse calculators for dates, age, BMI, discounts, percentages, and loans.
+- [Age Calculator](https://toolghor.com/age-calculator.html): Calculate age in years, months, and days from a date of birth.
+- [BMI Calculator](https://toolghor.com/bmi-calculator.html): Calculate body mass index from height and weight.
+- [Date Calculator](https://toolghor.com/date-calculator.html): Add or subtract days from a date or count days between dates.
+- [Discount Calculator](https://toolghor.com/discount-calculator.html): Calculate a sale price, savings, and optional tax.
+- [EMI Calculator](https://toolghor.com/emi-calculator.html): Calculate monthly loan EMI, total interest, and total payment.
+- [Percentage Calculator](https://toolghor.com/percentage-calculator.html): Calculate percentages, ratios, and percentage change.
+
+## Text tools
+- [Text Tools](https://toolghor.com/text-tools.html): Browse tools to count, clean, convert, and style text.
+- [Word Counter](https://toolghor.com/word-counter.html): Count words, characters, sentences, paragraphs, lines, and estimated reading time.
+- [Character Counter](https://toolghor.com/character-counter.html): Count characters with and without whitespace, and count lines.
+- [Text Case Converter](https://toolghor.com/text-case-converter.html): Convert text to uppercase, lowercase, title case, or sentence case.
+- [Remove Extra Spaces](https://toolghor.com/remove-extra-spaces.html): Collapse repeated spaces and optionally reduce blank lines.
+- [Stylish Text Generator](https://toolghor.com/stylish-text-generator.html): Convert Latin letters into several Unicode text styles for copying.
+
+## Other tools
+- [All Tools](https://toolghor.com/all-tools.html): Browse the complete directory of ToolGhor tools.
+- [ToolGhor Home](https://toolghor.com/): Search and browse free browser-based image, PDF, calculator, text, and other tools.
+- [Other Tools](https://toolghor.com/other-tools.html): Browse QR, password, typing, unit, and time-zone tools.
+- [QR Code Generator](https://toolghor.com/qr-code-generator.html): Create a downloadable PNG QR code from text or a link.
+- [Password Generator](https://toolghor.com/password-generator.html): Generate a random password with selectable character types and length.
+- [Typing Speed Test](https://toolghor.com/typing-speed-test.html): Measure typing speed and accuracy in a 60-second test.
+- [Unit Converter](https://toolghor.com/unit-converter.html): Convert values across length, mass, area, volume, speed, data, and temperature units.
+- [Time Zone Converter](https://toolghor.com/time-zone-converter.html): Convert a chosen date and time between selected time zones.
+
+## Image size guides
+- [Compress Image to 20KB](https://toolghor.com/compress-image-to-20kb.html): Guide to aiming for a 20KB image; the resulting size depends on image content and should be checked.
+- [Compress Image to 50KB](https://toolghor.com/compress-image-to-50kb.html): Guide to reducing an image toward 50KB and checking the final output size.
+- [Compress Image to 200KB](https://toolghor.com/compress-image-to-200kb.html): Guide to reducing an image toward 200KB and reviewing the result.
+- [Compress JPEG to 100KB](https://toolghor.com/compress-jpeg-to-100kb.html): Guide to reducing a JPEG toward 100KB while checking the downloaded file size.
+- [Compress Image Without Quality Loss](https://toolghor.com/compress-image-without-quality-loss.html): Explains compression tradeoffs, including that JPG compression discards data, and how to keep visible loss small.
+- [Reduce Image Size in KB](https://toolghor.com/reduce-image-size-in-kb.html): Guidance for choosing a compression approach for common upload limits measured in kilobytes.
+- [Reduce Image Size from MB to KB](https://toolghor.com/reduce-image-size-mb-to-kb.html): Explains what to expect when reducing a multi-megabyte photo to a smaller file.
+- [Photo Size Reducer](https://toolghor.com/photo-size-reducer.html): Guidance for reducing large phone photos for messaging, email, or upload limits.
+- [Photo Size Kam Karne Wala App](https://toolghor.com/photo-size-kam-karne-wala-app.html): Hindi-language guidance for reducing photo size in a browser without installing an app.
+
+## About
+- [About Us](https://toolghor.com/about.html): Learn about ToolGhor.
+- [Contact Us](https://toolghor.com/contact.html): Contact ToolGhor with feedback, bug reports, or business enquiries.
+- [Privacy Policy](https://toolghor.com/privacy-policy.html): Read how ToolGhor handles account, usage, and contact-message data.
+- [Terms and Conditions](https://toolghor.com/terms.html): Read the terms for using ToolGhor.
+- [Disclaimer](https://toolghor.com/disclaimer.html): Read ToolGhor’s disclaimer.
